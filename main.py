@@ -1,5 +1,5 @@
 from fonctions import (ajouter_note, calculer_moyenne, charger,
-                       meilleure_note, sauvegarder)
+                       meilleure_note, sauvegarder, supprimer_note)
 
 
 def saisir_note(notes):
@@ -16,18 +16,39 @@ def saisir_note(notes):
         print("La note doit être entre 0 et 20.")
 
 
+def afficher_notes(notes):
+    if not notes:
+        print("Aucune note.")
+    for numero, n in enumerate(notes, 1):
+        print(f"{numero}. {n['matiere']} : {n['note']}")
+
+
+def retirer_note(notes):
+    afficher_notes(notes)
+    if not notes:
+        return
+    try:
+        numero = int(input("Numéro à supprimer : "))
+    except ValueError:
+        print("Ce n'est pas un numéro.")
+        return
+    if supprimer_note(notes, numero):
+        sauvegarder(notes)
+        print("Note supprimée.")
+    else:
+        print("Ce numéro n'existe pas.")
+
+
 def main():
     notes = charger()
     while True:
-        print("\n1. Ajouter  2. Afficher  3. Moyenne  4. Meilleure note  5. Quitter")
+        print("\n1. Ajouter  2. Afficher  3. Moyenne")
+        print("4. Meilleure note  5. Supprimer  6. Quitter")
         choix = input("Choix : ")
         if choix == "1":
             saisir_note(notes)
         elif choix == "2":
-            for n in notes:
-                print(f"{n['matiere']} : {n['note']}")
-            if not notes:
-                print("Aucune note.")
+            afficher_notes(notes)
         elif choix == "3":
             m = calculer_moyenne(notes)
             print("Aucune note." if m is None else f"Moyenne : {m:.2f}")
@@ -38,6 +59,8 @@ def main():
             else:
                 print(f"{meilleure['matiere']} : {meilleure['note']}")
         elif choix == "5":
+            retirer_note(notes)
+        elif choix == "6":
             break
         else:
             print("Choix invalide.")

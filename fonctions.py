@@ -12,6 +12,14 @@ def ajouter_note(notes, matiere, note):
     return True
 
 
+def supprimer_note(notes, numero):
+    """Supprime la note portant ce numéro (à partir de 1)."""
+    if not 1 <= numero <= len(notes):
+        return False
+    del notes[numero - 1]
+    return True
+
+
 def calculer_moyenne(notes):
     """Renvoie la moyenne, ou None s'il n'y a aucune note."""
     if not notes:
