@@ -1,4 +1,5 @@
-from fonctions import ajouter_note, calculer_moyenne, charger, sauvegarder
+from fonctions import (ajouter_note, calculer_moyenne, charger,
+                       meilleure_note, sauvegarder)
 
 
 def saisir_note(notes):
@@ -18,7 +19,7 @@ def saisir_note(notes):
 def main():
     notes = charger()
     while True:
-        print("\n1. Ajouter  2. Afficher  3. Moyenne  4. Quitter")
+        print("\n1. Ajouter  2. Afficher  3. Moyenne  4. Meilleure note  5. Quitter")
         choix = input("Choix : ")
         if choix == "1":
             saisir_note(notes)
@@ -31,6 +32,12 @@ def main():
             m = calculer_moyenne(notes)
             print("Aucune note." if m is None else f"Moyenne : {m:.2f}")
         elif choix == "4":
+            meilleure = meilleure_note(notes)
+            if meilleure is None:
+                print("Aucune note.")
+            else:
+                print(f"{meilleure['matiere']} : {meilleure['note']}")
+        elif choix == "5":
             break
         else:
             print("Choix invalide.")

@@ -19,6 +19,13 @@ def calculer_moyenne(notes):
     return sum(n["note"] for n in notes) / len(notes)
 
 
+def meilleure_note(notes):
+    """Renvoie la meilleure note, ou None s'il n'y a aucune note."""
+    if not notes:
+        return None
+    return max(notes, key=lambda n: n["note"])
+
+
 def sauvegarder(notes, fichier=FICHIER):
     """Enregistre les notes dans un fichier JSON."""
     with open(fichier, "w", encoding="utf-8") as f:
