@@ -1,7 +1,9 @@
-from fonctions import ajouter_note, calculer_moyenne
+from fonctions import ajouter_note, calculer_moyenne, charger, sauvegarder
 
-notes = []
+notes = charger()
 print("=== Gestion de notes ===")
-ajouter_note(notes, "Python", 15)
-ajouter_note(notes, "Java", 12)
+matiere = input("Matière : ")
+note = float(input("Note sur 20 : "))
+if ajouter_note(notes, matiere, note):
+    sauvegarder(notes)
 print("Moyenne :", calculer_moyenne(notes))

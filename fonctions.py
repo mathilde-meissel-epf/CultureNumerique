@@ -1,3 +1,9 @@
+import json
+import os
+
+FICHIER = "notes.json"
+
+
 def ajouter_note(notes, matiere, note):
     """Ajoute une note comprise entre 0 et 20."""
     if not 0 <= note <= 20:
@@ -11,3 +17,17 @@ def calculer_moyenne(notes):
     if not notes:
         return None
     return sum(n["note"] for n in notes) / len(notes)
+
+
+def sauvegarder(notes, fichier=FICHIER):
+    """Enregistre les notes dans un fichier JSON."""
+    with open(fichier, "w", encoding="utf-8") as f:
+        json.dump(notes, f, ensure_ascii=False)
+
+
+def charger(fichier=FICHIER):
+    """Relit les notes enregistrées."""
+    if not os.path.exists(fichier):
+        return []
+    with open(fichier, encoding="utf-8") as f:
+        return json.load(f)
