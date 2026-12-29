@@ -9,8 +9,10 @@ Projet réalisé dans le cadre d'un TP sur Git et GitHub.
 
 ## Fonctionnalités réalisées
 - Ajout d'une note (0 à 20)
+- Affichage des notes
 - Calcul de la moyenne
 - Sauvegarde des notes dans un fichier
+- Menu et gestion des erreurs de saisie
 
 ## Technologies utilisées
 Python 3, Git, GitHub.
